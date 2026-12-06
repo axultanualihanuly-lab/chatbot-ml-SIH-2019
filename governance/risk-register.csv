@@ -1,0 +1,10 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R1,Prompt injection: user manipulates the model to ignore instructions or reveal the system prompt,High,High,High,Input validation; separate system and user prompts; output filtering; red-team tests,AI Security Engineer
+R2,Sensitive information disclosure: customer emails/phones are sent to the external AI model,High,High,High,PII masking in privacy.py before any model call; audit of masking events,Data Protection Officer
+R3,Incorrect or hallucinated AI responses given to customers,Medium,Medium,Medium,AI disclosure notice; human review for sensitive topics; response quality monitoring,Product Owner
+R4,Lack of human oversight for financial/legal/medical/employment decisions,Medium,High,High,Rule-based human review in human_review.py with PENDING_REVIEW status,Compliance Officer
+R5,Unauthorized access to data and audit logs,Low,High,Medium,Access control on logs; no secrets or raw PII in logs; least privilege,IT Security Manager
+R6,Lack of traceability of AI events (no audit trail),Medium,Medium,Medium,Structured audit logging with timestamps and event types,DevOps Engineer
+R7,Governance controls removed or broken by later code changes,Medium,Medium,Medium,GitHub Actions governance-checks.yml fails on missing files or failing tests,Engineering Lead
+R8,Secrets (.env) committed to the repository and raw user queries stored in MySQL / printed to console,High,High,High,Remove .env from git and rotate keys; mask PII before storage; remove pprint of raw requests,Project Maintainer
+R9,SQL injection in insert_to_db() through unsanitized user text,High,High,High,Use parameterized queries,Backend Developer
