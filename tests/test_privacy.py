@@ -3,7 +3,7 @@ from app.privacy import mask_pii, detect_pii
 
 def test_email_masked():
     out, d = mask_pii("Write to john@example.com please")
-    assert "[MAIL]" in out and "john@example.com" not in out and d["EMAIL"] == 1
+    assert "[EMAIL]" in out and "john@example.com" not in out and d["EMAIL"] == 1
 
 
 def test_phone_masked():
